@@ -1104,6 +1104,7 @@ function translateTemplate(source, locale, fallback = source) {
     if ((match = source.match(/^(\d+)回中 (\d+)回一致$/))) return match[1] + "회 중 " + match[2] + "회 일치";
     if ((match = source.match(/^(\d+)\/(\d+) 特定済み$/))) return match[1] + " / " + match[2] + " 확인 완료";
     if (source === "3値を特定済み") return "3개 값 확인 완료";
+    return fallback;
   }
   if ((match = source.match(/^(\d+)枠目$/))) return en ? `Slot ${match[1]}` : `第${match[1]}格`;
   if ((match = source.match(/^抽選 (\d+)$/))) return en ? `Roll ${match[1]}` : `抽選 ${match[1]}`;
