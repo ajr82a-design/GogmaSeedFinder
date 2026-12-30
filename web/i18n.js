@@ -720,18 +720,18 @@ function translateTemplate(source, locale, fallback = source) {
   const en = locale === "en";
   let match;
   if (locale === "ko") {
-    if ((match = source.match(/^(\\d+)枠目$/))) return `${match[1]}번째 슬롯`;
-    if ((match = source.match(/^抽選 (\\d+)$/))) return `추첨 ${match[1]}`;
-    if ((match = source.match(/^再付与 (\\d+)$/))) return `스킬 재부여 ${match[1]}`;
-    if ((match = source.match(/^作成 (\\d+)$/))) return `제작 ${match[1]}`;
-    if ((match = source.match(/^希望 (\\d+)$/))) return `희망 ${match[1]}`;
-    if ((match = source.match(/^(\\d+)回先$/))) return `${match[1]}회 후`;
-    if ((match = source.match(/^(\\d+)本先$/))) return `${match[1]}자루 후`;
-    if ((match = source.match(/^([\\d,]+)候補$/))) return `후보 ${match[1]}개`;
-    if ((match = source.match(/^候補 ([\\d,]+)$/))) return `후보 ${match[1]}`;
-    if ((match = source.match(/^抽選(\\d+)の(\\d+)枠目$/))) return `${match[1]}회 추첨의 ${match[2]}번째 슬롯`;
-    if ((match = source.match(/^作成(\\d+)の(\\d+)枠目$/))) return `${match[1]}번째 제작의 ${match[2]}번째 슬롯`;
-    if ((match = source.match(/^(シリーズ|グループ) ([\\d,]+)$/))) return `${match[1] === "シリーズ" ? "시리즈" : "그룹"} ${match[2]}`;
+    if ((match = source.match(/^(\d+)枠目$/))) return `${match[1]}번째 슬롯`;
+    if ((match = source.match(/^抽選 (\d+)$/))) return `추첨 ${match[1]}`;
+    if ((match = source.match(/^再付与 (\d+)$/))) return `스킬 재부여 ${match[1]}`;
+    if ((match = source.match(/^作成 (\d+)$/))) return `제작 ${match[1]}`;
+    if ((match = source.match(/^希望 (\d+)$/))) return `희망 ${match[1]}`;
+    if ((match = source.match(/^(\d+)回先$/))) return `${match[1]}회 후`;
+    if ((match = source.match(/^(\d+)本先$/))) return `${match[1]}자루 후`;
+    if ((match = source.match(/^([\d,]+)候補$/))) return `후보 ${match[1]}개`;
+    if ((match = source.match(/^候補 ([\d,]+)$/))) return `후보 ${match[1]}`;
+    if ((match = source.match(/^抽選(\d+)の(\d+)枠目$/))) return `${match[1]}회 추첨의 ${match[2]}번째 슬롯`;
+    if ((match = source.match(/^作成(\d+)の(\d+)枠目$/))) return `${match[1]}번째 제작의 ${match[2]}번째 슬롯`;
+    if ((match = source.match(/^(シリーズ|グループ) ([\d,]+)$/))) return `${match[1] === "シリーズ" ? "시리즈" : "그룹"} ${match[2]}`;
   }
   if ((match = source.match(/^(\d+)枠目$/))) return en ? `Slot ${match[1]}` : `第${match[1]}格`;
   if ((match = source.match(/^抽選 (\d+)$/))) return en ? `Roll ${match[1]}` : `抽選 ${match[1]}`;
