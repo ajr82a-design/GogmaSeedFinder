@@ -1,6 +1,6 @@
 const LANGUAGE_STORAGE_KEY = "gogma-seed-finder-language-v1";
 
-export const SUPPORTED_LANGUAGES = ["ja", "en", "zh-Hant"];
+export const SUPPORTED_LANGUAGES = ["ja", "en", "zh-Hant", "ko"];
 
 const OFFICIAL_TERMS = {
   "大剣": ["Great Sword", "大劍"],
@@ -533,6 +533,153 @@ const UI_TEXT = {
 
 const ALL_TEXT = { ...OFFICIAL_TERMS, ...UI_TEXT };
 
+const KO_TEXT = {
+  "大剣": "대검",
+  "片手剣": "한손검",
+  "双剣": "쌍검",
+  "太刀": "태도",
+  "ハンマー": "해머",
+  "狩猟笛": "수렵피리",
+  "ランス": "랜스",
+  "ガンランス": "건랜스",
+  "スラッシュアックス": "슬래시액스",
+  "チャージアックス": "차지액스",
+  "操虫棍": "조충곤",
+  "弓": "활",
+  "ヘビィボウガン": "헤비보우건",
+  "ライトボウガン": "라이트보우건",
+  "無属性": "무속성",
+  "火属性": "불속성",
+  "水属性": "물속성",
+  "雷属性": "번개속성",
+  "氷属性": "얼음속성",
+  "龍属性": "용속성",
+  "毒属性": "독속성",
+  "麻痺属性": "마비속성",
+  "睡眠属性": "수면속성",
+  "爆破属性": "폭파속성",
+  "基礎攻撃力強化": "기초 공격력 강화",
+  "会心率強化": "회심률 강화",
+  "属性強化": "속성 강화",
+  "斬れ味強化": "예리도 강화",
+  "装填数強化": "장전 수 강화",
+  "攻撃": "공격력",
+  "会心": "회심",
+  "属性": "속성",
+  "斬れ味": "예리도",
+  "装填": "장전",
+  "装填数": "장전 수",
+  "武器の属性": "무기 속성",
+  "内部位置の開始": "내부 위치 시작",
+  "内部位置の終了": "내부 위치 종료",
+  "seed開始": "시드 시작",
+  "seed終了": "시드 종료",
+  "セーブ状態": "저장 데이터 상태",
+  "スキル内部位置の開始": "스킬 내부 위치 시작",
+  "スキル内部位置の終了": "스킬 내부 위치 종료",
+  "現在のセーブ状態": "현재 저장 데이터 상태",
+  "未特定": "미확인",
+  "基準seed": "기준 시드",
+  "復元ボーナスカウンター": "복원 보너스 카운터",
+  "スキルカウンター": "스킬 카운터",
+  "検索または手入力が必要": "검색하거나 직접 입력해야 합니다",
+  "スキル結果から特定": "스킬 결과로 확인",
+  "メモ推奨": "별도 기록 권장",
+  "基準seed・各カウンターを手入力で設定": "기준 시드 및 카운터 직접 설정",
+  "未特定なら空欄": "모르면 비워 두세요",
+  "現在の状態に設定": "현재 상태로 설정",
+  "セーブ状態コードで引き継ぐ": "저장 상태 코드로 가져오기",
+  "セーブ状態コード": "저장 상태 코드",
+  "状態を読み込む": "상태 불러오기",
+  "機能を選択": "기능 선택",
+  "使い方": "사용 방법",
+  "seed・復元カウンター検索": "시드·복원 카운터 검색",
+  "スキルカウンター特定": "스킬 카운터 확인",
+  "復元ボーナス未来予測": "복원 보너스 예측",
+  "スキル未来予測": "스킬 예측",
+  "保存しました": "저장했습니다",
+  "EX厳選用に保存しました": "EX 선별용으로 저장했습니다",
+  "通知を閉じる": "알림 닫기",
+  "使用手順": "사용 순서",
+  "開始": "시작",
+  "中止": "중지",
+  "検索結果": "검색 결과",
+  "待機中": "대기 중",
+  "進捗": "진행 상황",
+  "経過時間": "경과 시간",
+  "抽選結果を1回追加": "추첨 결과 1회 추가",
+  "最後の1回を削除": "마지막 결과 삭제",
+  "基準seedとカウンターを検索": "기준 시드와 카운터 검색",
+  "スキル結果を1回追加": "스킬 결과 1회 추가",
+  "この状態で予測": "이 상태로 예측",
+  "予測する武器種": "예측할 무기 종류",
+  "予測する属性": "예측할 속성",
+  "希望ボーナス": "원하는 보너스",
+  "一致結果だけ表示": "일치하는 결과만 표시",
+  "何回先": "몇 회 후",
+  "保存後の状態": "저장 후 상태",
+  "1枠目": "첫 번째 슬롯",
+  "2枠目": "두 번째 슬롯",
+  "3枠目": "세 번째 슬롯",
+  "4枠目": "네 번째 슬롯",
+  "5枠目": "다섯 번째 슬롯",
+  "グループスキル": "그룹 스킬",
+  "シリーズスキル": "시리즈 스킬",
+  "カウンター位置": "카운터 위치",
+  "シリーズ群との条件": "시리즈·그룹 조건",
+  "AND（両方一致）": "AND(둘 다 일치)",
+  "OR（どちらか一致）": "OR(하나만 일치)",
+  "選択してください": "선택하세요",
+  "指定なし": "지정 안 함",
+  "シリーズを選択": "시리즈 선택",
+  "グループを選択": "그룹 선택",
+  "系統を選択": "계열 선택",
+  "現在構成を入力": "현재 구성 입력",
+  "コード": "코드",
+  "ここを0にする": "이 위치를 0으로 설정",
+  "この位置を新しい0にする": "이 위치를 새로운 0으로 설정",
+  "この構成でEX厳選へ": "이 구성으로 EX 선별하기",
+  "実測一致": "실측 결과 일치",
+  "探索中": "검색 중",
+  "完了": "완료",
+  "エラー": "오류",
+  "未来を計算中": "예측 계산 중",
+  "予測エラー": "예측 오류",
+  "比較表を計算中": "비교표 계산 중",
+  "予測対象を登録してください": "예측 대상을 등록하세요",
+  "スキルカウンターを探索中": "스킬 카운터 검색 중",
+  "位置未特定": "위치 미확인",
+  "スキル未来を計算中": "스킬 예측 계산 중",
+  "検索結果から設定": "검색 결과에서 설정",
+  "手入力から設定": "직접 입력으로 설정",
+  "状態コードから設定": "상태 코드에서 설정",
+  "予測結果から設定": "예측 결과에서 설정",
+  "指定しない": "지정하지 않음",
+  "復元": "복원",
+  "スキル": "스킬",
+  "予測結果を表示するとCSVへ出力できます。": "예측 결과를 표시하면 CSV로 내보낼 수 있습니다.",
+  "通常アーティア未来予測": "일반 아티아 예측",
+  "通常アーティアカウンター特定": "일반 아티아 카운터 확인",
+  "通常アーティア": "일반 아티아",
+  "基準seedと作成カウンターを設定してください": "기준 시드와 제작 카운터를 설정하세요",
+  "レア8専用": "레어도 8 전용",
+  "武器種ごとに特定": "무기 종류별로 확인",
+  "現在の作成カウンター": "현재 제작 카운터",
+  "作成カウンター": "제작 카운터",
+  "表示する本数": "표시할 무기 수",
+  "このカウンターで予測": "이 카운터부터 예측",
+  "作成結果からカウンターを特定": "제작 결과로 카운터 확인",
+  "作成結果を1回追加": "제작 결과 1회 추가",
+  "作成カウンターを検索": "제작 카운터 검색",
+  "復元ボーナス予測結果": "복원 보너스 예측 결과",
+  "希望する復元ボーナス": "원하는 복원 보너스",
+  "何本先": "몇 자루 후",
+  "作成前カウンター": "제작 전 카운터",
+  "保存後の作成カウンター": "저장 후 제작 카운터",
+  "保存値": "저장된 값",
+  "作成結果を1回以上入力してください。": "제작 결과를 1회 이상 입력하세요."
+};
+
 const localeIndex = (locale) => (locale === "en" ? 0 : 1);
 
 export function getLocale() {
@@ -549,12 +696,13 @@ export function t(source) {
   const locale = getLocale();
   if (locale === "ja" || typeof source !== "string") return source;
   const normalized = source.trim().replace(/\s+/g, " ");
+  if (locale === "ko") return KO_TEXT[normalized] ?? translateTemplate(normalized, locale, source);
   return ALL_TEXT[normalized]?.[localeIndex(locale)] ?? translateTemplate(normalized, locale, source);
 }
 
 export function formatNumber(value) {
   const locale = getLocale();
-  const numberLocale = locale === "zh-Hant" ? "zh-TW" : locale === "en" ? "en-US" : "ja-JP";
+  const numberLocale = locale === "zh-Hant" ? "zh-TW" : locale === "en" ? "en-US" : locale === "ko" ? "ko-KR" : "ja-JP";
   return Number(value).toLocaleString(numberLocale);
 }
 
@@ -564,13 +712,27 @@ export function localizedTargetName(weaponName, attributeName) {
     const attribute = attributeName === "無属性" ? attributeName : attributeName.replace("属性", "");
     return `${attribute}${weaponName}`;
   }
-  if (locale === "en") return `${t(attributeName)} ${t(weaponName)}`;
+  if (locale === "en" || locale === "ko") return `${t(attributeName)} ${t(weaponName)}`;
   return `${t(attributeName)}${t(weaponName)}`;
 }
 
 function translateTemplate(source, locale, fallback = source) {
   const en = locale === "en";
   let match;
+  if (locale === "ko") {
+    if ((match = source.match(/^(\\d+)枠目$/))) return `${match[1]}번째 슬롯`;
+    if ((match = source.match(/^抽選 (\\d+)$/))) return `추첨 ${match[1]}`;
+    if ((match = source.match(/^再付与 (\\d+)$/))) return `스킬 재부여 ${match[1]}`;
+    if ((match = source.match(/^作成 (\\d+)$/))) return `제작 ${match[1]}`;
+    if ((match = source.match(/^希望 (\\d+)$/))) return `희망 ${match[1]}`;
+    if ((match = source.match(/^(\\d+)回先$/))) return `${match[1]}회 후`;
+    if ((match = source.match(/^(\\d+)本先$/))) return `${match[1]}자루 후`;
+    if ((match = source.match(/^([\\d,]+)候補$/))) return `후보 ${match[1]}개`;
+    if ((match = source.match(/^候補 ([\\d,]+)$/))) return `후보 ${match[1]}`;
+    if ((match = source.match(/^抽選(\\d+)の(\\d+)枠目$/))) return `${match[1]}회 추첨의 ${match[2]}번째 슬롯`;
+    if ((match = source.match(/^作成(\\d+)の(\\d+)枠目$/))) return `${match[1]}번째 제작의 ${match[2]}번째 슬롯`;
+    if ((match = source.match(/^(シリーズ|グループ) ([\\d,]+)$/))) return `${match[1] === "シリーズ" ? "시리즈" : "그룹"} ${match[2]}`;
+  }
   if ((match = source.match(/^(\d+)枠目$/))) return en ? `Slot ${match[1]}` : `第${match[1]}格`;
   if ((match = source.match(/^抽選 (\d+)$/))) return en ? `Roll ${match[1]}` : `抽選 ${match[1]}`;
   if ((match = source.match(/^再付与 (\d+)$/))) return en ? `Reset ${match[1]}` : `重新附加 ${match[1]}`;
