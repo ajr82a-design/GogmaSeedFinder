@@ -1191,6 +1191,18 @@ function translateTemplate(source, locale, fallback = source) {
     if ((match = source.match(/^作成カウンター([\d,]+)を現在位置に設定しました。$/))) return "제작 카운터 " + match[1] + "을 현재 위치로 설정했습니다.";
     if ((match = source.match(/^(.+)の作成カウンター ([\d,]+) を保存しました。$/))) return t(match[1]) + "의 제작 카운터 " + match[2] + "을 저장했습니다.";
     if ((match = source.match(/^([\d,]+)候補$/))) return "후보 " + match[1] + "개";
+    if ((match = source.match(/^再付与(\d+)のシリーズとグループを選択してください。$/))) return match[1] + "회차 재부여의 시리즈와 그룹 스킬을 선택하세요.";
+    if ((match = source.match(/^抽選(\d+)の5枠がゲーム内の復元ボーナス上限に合いません。入力内容を確認してください。$/))) return match[1] + "회 추첨의 5개 슬롯이 게임 내 복원 보너스 제한에 맞지 않습니다. 입력 내용을 확인하세요.";
+    if ((match = source.match(/^(.+)の武器構成「(.+)」をEX厳選用に保存しました。$/))) return t(match[1]) + "의 무기 구성 '" + match[2].replace(/・/g, ", ") + "'을 EX 선별용으로 저장했습니다.";
+    if ((match = source.match(/^(EX厳選・)?([\d,]+)(条件|武器) × ([\d,]+)回(?:・EX(\d+)個以上 ([\d,]+)行)?$/))) {
+      const prefix = match[1] ? "EX 선별 · " : "";
+      const unit = match[3] === "武器" ? "개 무기" : "개 대상";
+      const filter = match[5] === undefined ? "" : " · EX 보너스 " + match[5] + "개 이상인 " + match[6] + "행";
+      return prefix + match[2] + unit + " × " + match[4] + "회" + filter;
+    }
+    if ((match = source.match(/^([\d,]+)件 × ([\d,]+)回・条件一致([\d,]+)セル(?:・条件一致([\d,]+)行)?$/))) return match[1] + "개 × " + match[2] + "회 · 조건 일치 " + match[3] + "개 셀" + (match[4] ? " · 조건 일치 " + match[4] + "행" : "");
+    if ((match = source.match(/^([\d,]+)件の候補が見つかりました。使用するカウンターを選んでください。$/))) return "후보 " + match[1] + "개를 찾았습니다. 사용할 카운터를 선택하세요.";
+    if ((match = source.match(/^([-\d,]+)件$/))) return match[1] + "개";
     return fallback;
   }
   if ((match = source.match(/^(\d+)枠目$/))) return en ? `Slot ${match[1]}` : `第${match[1]}格`;
